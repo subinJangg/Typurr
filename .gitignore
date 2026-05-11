@@ -1,0 +1,16 @@
+# Xcode
+Typurr.xcodeproj
+xcuserdata/
+*.xcworkspace
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Secrets
+Typurr/Utilities/Secrets.swift

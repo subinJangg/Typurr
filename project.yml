@@ -1,0 +1,46 @@
+name: Typurr
+options:
+  bundleIdPrefix: com.typurr
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+
+targets:
+  Typurr:
+    type: application
+    platform: macOS
+    sources:
+      - path: Typurr
+        excludes:
+          - "**/*.plist"
+          - "**/*.entitlements"
+    resources:
+      - path: Typurr/Assets.xcassets
+      - path: Resources
+    info:
+      path: Typurr/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: ko
+        CFBundleDisplayName: Typurr
+        CFBundleIconFile: ""
+        LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSAccessibilityUsageDescription: "Typurr는 키보드 입력 횟수만 세어서 고양이 애니메이션 속도를 조절합니다. 어떤 키를 눌렀는지는 절대 기록하지 않습니다."
+        NSHumanReadableCopyright: "Copyright © 2026 Typurr. All rights reserved."
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.typurr.app
+        PRODUCT_NAME: Typurr
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        COMBINE_HIDPI_IMAGES: true
+        CODE_SIGN_ENTITLEMENTS: Typurr/Typurr.entitlements
